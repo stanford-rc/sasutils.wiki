@@ -37,3 +37,32 @@ expander-22:1
   JB4602 SIM 1
   0x5001636001234e3f
 ```
+
+## Listing unique expanders
+
+Expanders may be access through multiple paths and sysfs instantiates a sas_expander for each of them. The following example shows how to list unique SAS expanders found.
+
+```python
+    from operator import attrgetter
+    from itertools import groupby
+
+    from sasutils.sas import SASExpander
+    from sasutils.sysfs import sysfs
+
+    expanders = (SASExpander(node.node('device'))
+                 for node in sysfs.node('class').node('sas_expander'))
+
+    attrname = 'sas_device.attrs.sas_address'
+    expanders = sorted(expanders, key=attrgetter(attrname))
+    for addr, expgroup in groupby(expanders, attrgetter(attrname)):
+        print('SAS expander %s (paths=%d)' % (addr, len(list(expgroup))))
+```
+
+Result:
+```
+SAS expander 0x50012be000083bff (paths=1)
+SAS expander 0x5001636001a42d7f (paths=1)
+SAS expander 0x50012be000083c7f (paths=1)
+SAS expander 0x5001636001a42e3f (paths=1)
+```
+TODO: add example with multiple paths to expanders
