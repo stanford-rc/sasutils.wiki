@@ -40,7 +40,7 @@ expander-22:1
 
 ## Listing unique expanders
 
-Expanders may be access through multiple paths and sysfs instantiates a sas_expander for each of them. The following example shows how to list unique SAS expanders found.
+Expanders may be access through multiple paths and sysfs instantiates a sas_expander for each of them. The following example shows how to list unique SAS expanders.
 
 ```python
     from operator import attrgetter
