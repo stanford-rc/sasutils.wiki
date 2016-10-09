@@ -13,14 +13,14 @@ The following example will list all SAS hosts (controllers) found in sysfs.
     # sysfs is a helper to walk through sysfs (/sys)
     for node in sysfs.node('class').node('sas_host'):
 
-    # Instantiate SASHost with the sas_host sysfs device class
-    host = SASHost(node.node('device'))
+        # Instantiate SASHost with the sas_host sysfs device class
+        host = SASHost(node.node('device'))
 
-    # To get its sysfs name, use:
-    print(host.name)
-    # To get attributes from scsi_host, use:
-    print('  %s' % host.scsi_host.attrs.host_sas_address)
-    print('  %s' % host.scsi_host.attrs.version_fw)
+        # To get its sysfs name, use:
+        print(host.name)
+        # To get attributes from scsi_host, use:
+        print('  %s' % host.scsi_host.attrs.host_sas_address)
+        print('  %s' % host.scsi_host.attrs.version_fw)
 ```
 
 Result (In this example, we have two SAS HBAs):
