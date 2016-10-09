@@ -23,7 +23,7 @@ The following example will list all SAS hosts (controllers) found in sysfs.
         print('  %s' % host.scsi_host.attrs.version_fw)
 ```
 
-Result (In this example, we have two SAS HBAs):
+Result (in this example, we have two SAS HBAs):
 ```
 host21
   0x500123400ab06e40
