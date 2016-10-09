@@ -52,8 +52,11 @@ Expanders may be access through multiple paths and sysfs instantiates a sas_expa
     expanders = (SASExpander(node.node('device'))
                  for node in sysfs.node('class').node('sas_expander'))
 
+    # Find unique expander thanks to their sas_address
     attrname = 'sas_device.attrs.sas_address'
+    # Sort the expander list before using groupby()
     expanders = sorted(expanders, key=attrgetter(attrname))
+    # Group expanders by SAS address
     for addr, expgroup in groupby(expanders, attrgetter(attrname)):
         print('SAS expander %s (paths=%d)' % (addr, len(list(expgroup))))
 ```
