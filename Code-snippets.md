@@ -11,7 +11,8 @@ from sasutils.sysfs import sysfs
 # sysfs is a helper to walk through sysfs (/sys)
 for node in sysfs.node('class').node('sas_expander'):
 
-    # Instantiate SASExpander with the sas_expander sysfs device class
+    # Instantiate SASExpander with the sas_expander sysfs
+    # device class
     expander = SASExpander(node.node('device'))
                                            
     # To get its sysfs name, use:
