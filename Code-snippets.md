@@ -1,5 +1,7 @@
 # sasutils code snippets
 
+Get started with the following code snippets that show how to use the sasutils Python library. This is a work in progress, more will come later!
+
 ## Listing SAS hosts (controllers)
 
 The following example will list all SAS hosts (controllers) found in sysfs.
