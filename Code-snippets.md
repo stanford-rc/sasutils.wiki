@@ -63,9 +63,9 @@ Expanders may be access through multiple paths and sysfs instantiates a sas_expa
 
 Result:
 ```
-SAS expander 0x50012be000083bff (paths=1)
-SAS expander 0x5001636001a42d7f (paths=1)
-SAS expander 0x50012be000083c7f (paths=1)
-SAS expander 0x5001636001a42e3f (paths=1)
+SAS expander 0x50012be001234bff (paths=1)
+SAS expander 0x5001636001234d7f (paths=1)
+SAS expander 0x50012be001234c7f (paths=1)
+SAS expander 0x5001636001234e3f (paths=1)
 ```
 TODO: add example with multiple paths to expanders
