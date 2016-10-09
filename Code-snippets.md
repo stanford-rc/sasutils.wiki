@@ -1,6 +1,6 @@
 # sasutils code snippets
 
-Get started with the following code snippets that show how to use the sasutils Python library. This is a work in progress, more examples are expected soon.
+Get started with the sasutils Python library by using the following code snippets. This is a work in progress, more examples are expected soon.
 
 ## Listing SAS hosts (controllers)
 
