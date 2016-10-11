@@ -35,7 +35,7 @@ host22
 
 ## Listing expanders
 
-The following example will list all SAS expanders found in sysfs.
+The following example will list all SAS expanders found in sysfs (one instance for each path).
 
 ```python
 from sasutils.sas import SASExpander
@@ -102,3 +102,39 @@ SAS expander 0x50012be001234c7f (paths=1)
 SAS expander 0x5001636001234e3f (paths=1)
 ```
 TODO: add example with multiple paths to expanders
+
+
+## SCSI Enclosure
+
+SAS is obviously very close to the SCSI layer of Linux, so sasutils also has a scsi module that supports SCSI types like Enclosure SCSI devices (type 13). The following example will quickly list all enclosure devices found.
+
+```python
+from sasutils.scsi import EnclosureDevice
+from sasutils.sysfs import sysfs
+
+# Iterate over sysfs SCSI enclosures
+for node in sysfs.node('class').node('enclosure'):
+    # Get enclosure device
+    enclosure = EnclosureDevice(node.node('device'))
+    # Get enclosure SG device
+    sg_dev = enclosure.scsi_generic
+    print('SCSI Enclosure %s' % sg_dev.name)
+    print('  %s' % enclosure.attrs.vendor)
+    print('  %s' % enclosure.attrs.sas_address)
+```
+
+Result:
+```
+SCSI Enclosure sg124
+  QCT
+  0x500163600112343d
+SCSI Enclosure sg1
+  ASTEK
+  0x50012be001234bfd
+SCSI Enclosure sg63
+  ASTEK
+  0x50012be00012347d
+SCSI Enclosure sg62
+  QCT
+  0x500163600123457d
+```
