@@ -106,7 +106,7 @@ TODO: add example with multiple paths to expanders
 
 ## SCSI Enclosure
 
-SAS is obviously very close to the SCSI layer of Linux, so sasutils also has a scsi module that supports SCSI types like Enclosure SCSI devices (type 13). The following example will quickly list all enclosure devices found.
+SAS is obviously very close to the SCSI layer of Linux. sasutils has a scsi module that supports SCSI types like Enclosure SCSI devices (type 13). The following example will quickly list all enclosure devices found.
 
 ```python
 from sasutils.scsi import EnclosureDevice
