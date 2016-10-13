@@ -96,12 +96,10 @@ Expanders may be access through multiple paths and sysfs instantiates a sas_expa
 
 Result:
 ```
-SAS expander 0x50012be001234bff (paths=1)
-SAS expander 0x5001636001234d7f (paths=1)
-SAS expander 0x50012be001234c7f (paths=1)
-SAS expander 0x5001636001234e3f (paths=1)
+SAS expander 0x50012be012343bff (paths=2)
+SAS expander 0x50012be012343c7f (paths=2)
+SAS expander 0x5001636012342e3f (paths=2)
 ```
-TODO: add example with multiple paths to expanders
 
 
 ## SCSI Enclosure
