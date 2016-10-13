@@ -11,6 +11,7 @@
 Single host, dual SAS HBA, dual SAS switch (sassw1 and sassw2) connected to single JBOD SIM (jbod1-1). It is not a tree topology anymore, not sure it is really supported. `sas_discover` output:
 
 ```
+$ sas_discover
 server1
 |--host29 
 |  `---8x--expander-29:0  
