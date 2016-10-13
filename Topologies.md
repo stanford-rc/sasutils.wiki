@@ -3,7 +3,7 @@
 
 ```
          server1
-       2x /  \  2x (2 dual port HBAs)
+       2x /  \  2x (2 dual_port HBAs)
      sassw1 sassw2
          \   /
          jbod1-1
